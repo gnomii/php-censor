@@ -79,7 +79,7 @@ class Model
         switch ($type) {
             case 'int':
             case 'integer':
-                return \is_integer($value) ? $value : \intval($value);
+                return \is_int($value) ? $value : \intval($value);
 
             case 'bool':
             case 'boolean':
@@ -92,7 +92,7 @@ class Model
                 return \is_array($value) ? $value : \json_decode((string) $value, true);
 
             case 'datetime':
-                if (\is_a($value, DateTime::class)) {
+                if ($value instanceof DateTime) {
                     return $value;
                 }
                 try {
